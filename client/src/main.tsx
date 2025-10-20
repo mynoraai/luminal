@@ -17,7 +17,7 @@ import { chains, wagmiConfig } from "./wallet";
 const Disclaimer: DisclaimerComponent = ({ Text, Link }) => (
   <Text>
     Zero-knowledge swap prototype. Review docs before committing funds.{" "}
-    <Link href="https://github.com/luminial">Learn more</Link>
+    <Link href="https://github.com/luminal">Learn more</Link>
   </Text>
 );
 

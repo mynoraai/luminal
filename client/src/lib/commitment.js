@@ -7,7 +7,8 @@ export async function poseidonHash(inputs) {
     const { poseidon: Poseidon } = await import("@iden3/js-crypto");
     const normalized = inputs.map(toField);
     const result = Poseidon.hash(normalized);
-    return BigInt(Poseidon.F.toString(result));
+    const raw = BigInt(Poseidon.F.toString(result));
+    return toField(raw);
 }
 export async function commitmentFromState(state) {
     return poseidonHash([
