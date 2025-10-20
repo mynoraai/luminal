@@ -7,6 +7,7 @@ import { calculateMinimumOut, calculatePriceImpactBps, calculateSwap, formatBigi
 import { buildCircuitInput } from "../lib/witness";
 import { generateSwapProof, packProofForContract } from "../lib/prover";
 import { cachePoolState } from "../lib/state";
+import { addShieldedBalance } from "../lib/balances";
 import { hexFromBigInt } from "../lib/commitment";
 const formatError = (error) => error instanceof Error
     ? error.message
@@ -108,6 +109,7 @@ export const useSwap = (poolState) => {
             return;
         const computation = computationRef.current;
         cachePoolState(computation.commitmentNew, computation.stateNew);
+        addShieldedBalance("USDC", computation.amountOut);
         queryClient
             .invalidateQueries({ queryKey: ["pool-state"] })
             .catch((err) => console.warn("Failed to invalidate query", err));

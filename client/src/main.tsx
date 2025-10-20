@@ -27,7 +27,7 @@ ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
       <QueryClientProvider client={queryClient}>
         <RainbowKitProvider theme={midnightTheme()} chains={chains} coolMode
           appInfo={{
-            appName: "Luminial AMM",
+            appName: "Luminal Swap",
             disclaimer: Disclaimer
           }}
         >

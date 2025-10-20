@@ -17,6 +17,7 @@ import {
 import { buildCircuitInput } from "../lib/witness";
 import { generateSwapProof, packProofForContract } from "../lib/prover";
 import { cachePoolState } from "../lib/state";
+import { addShieldedBalance } from "../lib/balances";
 import { hexFromBigInt } from "../lib/commitment";
 
 export type SwapPhase =
@@ -167,6 +168,7 @@ export const useSwap = (poolState: PoolState | null) => {
     if (!isConfirmed || !computationRef.current) return;
     const computation = computationRef.current;
     cachePoolState(computation.commitmentNew, computation.stateNew);
+    addShieldedBalance("USDC", computation.amountOut);
     queryClient
       .invalidateQueries({ queryKey: ["pool-state"] })
       .catch((err) => console.warn("Failed to invalidate query", err));
